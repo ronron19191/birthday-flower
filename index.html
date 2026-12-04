@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7f1">
+  <title>Happy Birthday, Lablab Koo!</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #512e47;
+      --pink: #f45b91;
+      --deep-pink: #d93677;
+      --leaf: #5da878;
+      --paper: #fffaf6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 18%, #ffe1ec 0 2px, transparent 3px),
+        radial-gradient(circle at 87% 76%, #f8d7b8 0 2px, transparent 3px),
+        linear-gradient(135deg, #fff7f1, #fff0f5);
+      background-size: 34px 34px, 42px 42px, auto;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+
+    .card {
+      width: min(1120px, calc(100% - 36px));
+      min-height: 690px;
+      margin: 28px auto;
+      padding: 38px;
+      display: grid;
+      grid-template-columns: minmax(280px, 0.9fr) minmax(360px, 1.1fr);
+      align-items: center;
+      gap: 34px;
+      position: relative;
+      overflow: hidden;
+      border: 3px solid #fff;
+      border-radius: 28px;
+      background: rgb(255 250 246 / 88%);
+      box-shadow: 0 22px 65px rgb(112 52 79 / 15%);
+    }
+
+    .card::before,
+    .card::after {
+      content: "✦";
+      position: absolute;
+      color: #f2ad58;
+      font-size: 23px;
+      animation: twinkle 1.8s ease-in-out infinite alternate;
+    }
+
+    .card::before { top: 24px; left: 30px; }
+    .card::after { right: 30px; bottom: 24px; animation-delay: .6s; }
+
+    .flower-side {
+      min-height: 570px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .flower {
+      width: min(100%, 410px);
+      overflow: visible;
+      image-rendering: pixelated;
+      transform-origin: 50% 68%;
+      animation: bloom-and-slide 10s cubic-bezier(.45, 0, .2, 1) both;
+      filter: drop-shadow(0 10px 0 rgb(125 57 86 / 8%));
+    }
+
+    .petal {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: petal-open 2.8s cubic-bezier(.2, 1, .3, 1) both;
+    }
+
+    .petal-1 { animation-delay: 2.2s; }
+    .petal-2 { animation-delay: 2.4s; }
+    .petal-3 { animation-delay: 2.6s; }
+    .petal-4 { animation-delay: 2.8s; }
+    .petal-5 { animation-delay: 3s; }
+    .petal-6 { animation-delay: 3.2s; }
+    .petal-7 { animation-delay: 3.4s; }
+    .petal-8 { animation-delay: 3.6s; }
+
+    .stem-growth {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: stem-rise 3.2s cubic-bezier(.2, .8, .2, 1) .25s both;
+    }
+
+    .leaf {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: leaf-sprout 1.5s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .leaf-left {
+      transform-origin: 100% 50%;
+      animation-delay: 1.6s;
+    }
+
+    .leaf-right {
+      transform-origin: 0% 50%;
+      animation-delay: 2s;
+    }
+
+    .flower-center {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: center-form 1.3s cubic-bezier(.2, .8, .2, 1) 5.3s both;
+    }
+
+    .birthday-pixels {
+      font: 900 9px ui-monospace, "Courier New", monospace;
+      letter-spacing: -.5px;
+      fill: #743c35;
+    }
+
+    .message {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 22px 8px;
+      opacity: 0;
+      animation: note-arrive .8s ease-out 9.8s forwards;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--deep-pink);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 17px;
+      color: #9c3d6c;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.08;
+    }
+
+    .letter {
+      max-height: 400px;
+      overflow-y: auto;
+      padding: 18px 20px;
+      border: 2px dashed #f2b5cb;
+      border-radius: 16px;
+      background: #fff;
+      font-size: clamp(.93rem, 1.25vw, 1.05rem);
+      line-height: 1.72;
+      scrollbar-color: #ef9fbd transparent;
+      scrollbar-width: thin;
+    }
+
+    .love-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .love-list li {
+      min-width: 0;
+      min-height: 46px;
+      padding: 9px 10px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #f8dae5;
+      border-radius: 12px;
+      background: #fff3f7;
+      text-align: center;
+    }
+
+    .love-list strong {
+      display: block;
+      color: #713e5b;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: .98rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .love-note {
+      margin: 16px 0 0;
+      color: #c53b76;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .signoff {
+      margin: 16px 0 0;
+      color: #c53b76;
+      font-weight: 900;
+      letter-spacing: .04em;
+    }
+
+    .replay {
+      align-self: flex-start;
+      margin-top: 20px;
+      padding: 11px 17px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: #d94f83;
+      box-shadow: 0 4px 0 #a93361;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .replay:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #a93361; }
+    .replay:active { transform: translateY(2px); box-shadow: 0 2px 0 #a93361; }
+    .replay:focus-visible { outline: 3px solid #512e47; outline-offset: 4px; }
+
+    @keyframes bloom-and-slide {
+      0% { opacity: 0; transform: translateX(58%); }
+      8% { opacity: 1; }
+      80% { transform: translateX(58%); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes petal-open {
+      from { transform: scale(.12); }
+      to { transform: scale(1); }
+    }
+
+    @keyframes stem-rise {
+      from { transform: scaleY(.02); }
+      to { transform: scaleY(1); }
+    }
+
+    @keyframes leaf-sprout {
+      from { transform: scale(.08); }
+      to { transform: scale(1); }
+    }
+
+    @keyframes center-form {
+      from { opacity: 0; transform: scale(.35); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes note-arrive {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes twinkle {
+      from { opacity: .35; transform: scale(.7) rotate(0); }
+      to { opacity: 1; transform: scale(1.15) rotate(18deg); }
+    }
+
+    @media (max-width: 760px) {
+      .card {
+        width: min(560px, calc(100% - 20px));
+        margin: 10px auto;
+        padding: 22px 20px;
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .flower-side { min-height: 340px; }
+      .flower { width: min(80vw, 330px); }
+      .message { padding: 4px 2px 22px; }
+      .letter { max-height: 42vh; }
+
+      @keyframes bloom-and-slide {
+        0% { opacity: 0; transform: translateY(60px); }
+        8% { opacity: 1; }
+        80% { transform: translateY(60px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+
+      .message { opacity: 1; }
+      .flower { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section class="flower-side" aria-label="A pixel flower blooming">
+      <svg class="flower" viewBox="0 0 320 430" role="img" aria-labelledby="flower-title flower-desc">
+        <title id="flower-title">A pixel sunflower growing and blooming</title>
+        <desc id="flower-desc">A golden pixel-art sunflower growing from the soil, with HAPPYBIRTHDAY:) in its center.</desc>
+        <g shape-rendering="crispEdges">
+          <rect x="112" y="360" width="96" height="18" fill="#438d64"/>
+          <rect x="92" y="378" width="136" height="22" fill="#74514d"/>
+          <rect x="70" y="400" width="180" height="16" fill="#9e7166"/>
+          <rect x="50" y="416" width="220" height="14" fill="#c18d78"/>
+          <g class="stem-growth">
+            <rect x="150" y="166" width="20" height="194" fill="#438d64"/>
+            <rect x="150" y="168" width="8" height="185" fill="#72bd77"/>
+          </g>
+          <g class="leaf leaf-left">
+            <path d="M151 275h-28v-18h-24v-16H77v18h22v18h24v18h28z" fill="#438d64"/>
+            <rect x="101" y="253" width="49" height="10" fill="#72bd77"/>
+          </g>
+          <g class="leaf leaf-right">
+            <path d="M169 305h26v-18h22v-18h25v18h-22v18h-24v18h-27z" fill="#438d64"/>
+            <rect x="171" y="292" width="42" height="10" fill="#72bd77"/>
+          </g>
+          <g class="petal petal-1">
+            <rect x="132" y="25" width="56" height="70" fill="#ffd768"/>
+            <rect x="145" y="13" width="30" height="34" fill="#f4b52f"/>
+          </g>
+          <g class="petal petal-2">
+            <rect x="177" y="43" width="66" height="65" fill="#f4b52f"/>
+            <rect x="195" y="33" width="42" height="35" fill="#ffd768"/>
+          </g>
+          <g class="petal petal-3">
+            <rect x="207" y="78" width="73" height="52" fill="#ffd768"/>
+            <rect x="225" y="65" width="46" height="30" fill="#f4b52f"/>
+          </g>
+          <g class="petal petal-4">
+            <rect x="181" y="119" width="62" height="67" fill="#f4b52f"/>
+            <rect x="200" y="148" width="42" height="32" fill="#ffd768"/>
+          </g>
+          <g class="petal petal-5">
+            <rect x="132" y="144" width="56" height="73" fill="#ffd768"/>
+            <rect x="145" y="181" width="30" height="34" fill="#f4b52f"/>
+          </g>
+          <g class="petal petal-6">
+            <rect x="77" y="119" width="62" height="67" fill="#f4b52f"/>
+            <rect x="78" y="148" width="42" height="32" fill="#ffd768"/>
+          </g>
+          <g class="petal petal-7">
+            <rect x="40" y="78" width="73" height="52" fill="#ffd768"/>
+            <rect x="49" y="65" width="46" height="30" fill="#f4b52f"/>
+          </g>
+          <g class="petal petal-8">
+            <rect x="77" y="43" width="66" height="65" fill="#f4b52f"/>
+            <rect x="83" y="33" width="42" height="35" fill="#ffd768"/>
+          </g>
+          <g class="flower-center">
+            <rect x="83" y="91" width="154" height="68" fill="#9b572f"/>
+            <rect x="75" y="103" width="170" height="48" fill="#d98b35"/>
+            <rect x="89" y="111" width="142" height="32" fill="#ffe18b"/>
+            <text class="birthday-pixels" x="160" y="132" text-anchor="middle" textLength="130" lengthAdjust="spacingAndGlyphs">HAPPYBIRTHDAY:)</text>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <section class="message" aria-labelledby="greeting">
+      <p class="eyebrow">A little love, in every way</p>
+      <h1 id="greeting">I love you, lablab koo 💗</h1>
+      <div class="letter">
+        <ul class="love-list">
+          <li><strong>I love you</strong></li>
+          <li><strong>Mahal kita</strong></li>
+          <li><strong>Palangga ta ka</strong></li>
+          <li><strong>Gihigugma tika</strong></li>
+          <li><strong>Ay-ayaten ka</strong></li>
+          <li><strong>Kaluguran daka</strong></li>
+          <li><strong>Hinigugma ko ikaw</strong></li>
+          <li><strong>Te amo</strong></li>
+          <li><strong>Te quiero</strong></li>
+          <li><strong>Je t'aime</strong></li>
+          <li><strong>Ti amo</strong></li>
+          <li><strong>Eu te amo</strong></li>
+          <li><strong>T'estimo</strong></li>
+          <li><strong>Quérote</strong></li>
+          <li><strong>Ich liebe dich</strong></li>
+          <li><strong>Ik hou van jou</strong></li>
+          <li><strong>Jag älskar dig</strong></li>
+          <li><strong>Jeg elsker deg</strong></li>
+          <li><strong>Jeg elsker dig</strong></li>
+          <li><strong>Ég elska þig</strong></li>
+          <li><strong>Rakastan sinua</strong></li>
+          <li><strong>Ma armastan sind</strong></li>
+          <li><strong>Es tevi mīlu</strong></li>
+          <li><strong>Aš tave myliu</strong></li>
+          <li><strong>Kocham cię</strong></li>
+          <li><strong>Miluji tě</strong></li>
+          <li><strong>Ľúbim ťa</strong></li>
+          <li><strong>Szeretlek</strong></li>
+          <li><strong>Te iubesc</strong></li>
+          <li><strong>Σ' αγαπώ</strong></li>
+          <li><strong>Я тебя люблю</strong></li>
+          <li><strong>Я тебе кохаю</strong></li>
+          <li><strong>Обичам те</strong></li>
+          <li><strong>Волим те</strong></li>
+          <li><strong>Volim te</strong></li>
+          <li><strong>Ljubim te</strong></li>
+          <li><strong>Të dua</strong></li>
+          <li><strong>Seni seviyorum</strong></li>
+          <li><strong>أحبك</strong></li>
+          <li><strong>אני אוהב אותך</strong></li>
+          <li><strong>دوستت دارم</strong></li>
+          <li><strong>मैं तुमसे प्यार करता हूँ</strong></li>
+          <li><strong>আমি তোমাকে ভালোবাসি</strong></li>
+          <li><strong>ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ</strong></li>
+          <li><strong>હું તને પ્રેમ કરું છું</strong></li>
+          <li><strong>मी तुझ्यावर प्रेम करतो</strong></li>
+          <li><strong>म तिमीलाई माया गर्छु</strong></li>
+          <li><strong>நான் உன்னை காதலிக்கிறேன்</strong></li>
+          <li><strong>నేను నిన్ను ప్రేమిస్తున్నాను</strong></li>
+          <li><strong>ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ</strong></li>
+          <li><strong>ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു</strong></li>
+          <li><strong>මම ඔයාට ආදරෙයි</strong></li>
+          <li><strong>我爱你 · Wǒ ài nǐ</strong></li>
+          <li><strong>愛してる · Aishiteru</strong></li>
+          <li><strong>사랑해 · Saranghae</strong></li>
+          <li><strong>รักคุณ</strong></li>
+          <li><strong>Tôi yêu bạn</strong></li>
+          <li><strong>Aku cinta kamu</strong></li>
+          <li><strong>Saya cinta padamu</strong></li>
+          <li><strong>Aku tresna karo kowe</strong></li>
+          <li><strong>မင်းကိုချစ်တယ်</strong></li>
+          <li><strong>ខ្ញុំស្រឡាញ់អ្នក</strong></li>
+          <li><strong>ຂ້ອຍຮັກເຈົ້າ</strong></li>
+          <li><strong>Би чамд хайртай</strong></li>
+          <li><strong>Мен сені сүйемін</strong></li>
+          <li><strong>Men seni sevaman</strong></li>
+          <li><strong>Nakupenda</strong></li>
+          <li><strong>Ngiyakuthanda</strong></li>
+          <li><strong>Ndiyakuthanda</strong></li>
+          <li><strong>Ek is lief vir jou</strong></li>
+          <li><strong>Mo nifẹ rẹ</strong></li>
+          <li><strong>A hụrụ m gị n'anya</strong></li>
+          <li><strong>Waan ku jeclahay</strong></li>
+          <li><strong>Ndinokuda</strong></li>
+          <li><strong>Kea u rata</strong></li>
+          <li><strong>Ndagukunda</strong></li>
+          <li><strong>Tiako ianao</strong></li>
+          <li><strong>Aroha ahau ki a koe</strong></li>
+          <li><strong>Aloha au iā ʻoe</strong></li>
+          <li><strong>Tá grá agam duit</strong></li>
+          <li><strong>Rwy'n dy garu di</strong></li>
+          <li><strong>Maite zaitut</strong></li>
+          <li><strong>Ech hunn dech gär</strong></li>
+          <li><strong>Mi amas vin</strong></li>
+          <li><strong>მიყვარხარ</strong></li>
+          <li><strong>Ես քեզ սիրում եմ</strong></li>
+          <li><strong>Mən səni sevirəm</strong></li>
+          <li><strong>Ez te hez dikim</strong></li>
+        </ul>
+        <p class="love-note">I love you in every universe, lablab koo ♡</p>
+      </div>
+      <p class="signoff">HAPPY BIRTHDAY, LABLAB KOO! ♡</p>
+      <button class="replay" type="button" id="replay">Bloom again ✿</button>
+    </section>
+  </main>
+  <script>
+    const replayButton = document.querySelector("#replay");
+    const animatedParts = document.querySelectorAll(
+      ".flower, .stem-growth, .leaf, .petal, .flower-center, .message"
+    );
+
+    replayButton.addEventListener("click", () => {
+      animatedParts.forEach((part) => {
+        part.getAnimations().forEach((animation) => {
+          animation.currentTime = 0;
+          animation.play();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
